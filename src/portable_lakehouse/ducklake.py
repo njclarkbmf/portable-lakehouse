@@ -161,9 +161,7 @@ def attach_ducklake(
 ) -> duckdb.DuckDBPyConnection:
     """Install/load DuckLake and attach the configured catalog to an existing connection."""
     resolved_attach = attach or os.getenv("DUCKLAKE_ATTACH") or DEFAULT_DUCKLAKE_ATTACH
-    resolved_data_path = (
-        data_path or os.getenv("DUCKLAKE_DATA_PATH") or DEFAULT_DUCKLAKE_DATA_PATH
-    )
+    resolved_data_path = data_path or os.getenv("DUCKLAKE_DATA_PATH") or DEFAULT_DUCKLAKE_DATA_PATH
     safe_alias = _validate_identifier(alias)
 
     _ensure_local_paths(resolved_attach, resolved_data_path, read_only=read_only)

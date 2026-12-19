@@ -46,11 +46,7 @@ def _format_check_table(results: Sequence[CheckResult]) -> str:
     ]
     for result in results:
         status = "PASS" if result.passed else "FAIL"
-        line = (
-            f"{result.name.ljust(name_width)}  "
-            f"{status.ljust(status_width)}  "
-            f"{result.detail}"
-        )
+        line = f"{result.name.ljust(name_width)}  {status.ljust(status_width)}  {result.detail}"
         lines.append(line)
     return "\n".join(lines) + "\n"
 

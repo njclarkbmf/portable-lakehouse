@@ -80,9 +80,7 @@ def load_config(*, load_env_file: bool = True) -> LakehouseConfig:
 
     repo_root = resolve_repo_root()
     attach = (
-        os.getenv("DUCKLAKE_ATTACH")
-        or os.getenv("DUCKLAKE_METADATA")
-        or DEFAULT_DUCKLAKE_ATTACH
+        os.getenv("DUCKLAKE_ATTACH") or os.getenv("DUCKLAKE_METADATA") or DEFAULT_DUCKLAKE_ATTACH
     )
     data_path = os.getenv("DUCKLAKE_DATA_PATH") or DEFAULT_DUCKLAKE_DATA_PATH
     dagster_db = os.getenv("DAGSTER_DUCKDB_DATABASE") or DEFAULT_DAGSTER_DUCKDB_DATABASE
