@@ -1,0 +1,71 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Raw ingested tables stored in the DuckLake Bronze schema.
+    database: lake
+    schema: bronze
+    tables:
+      - name: orders
+        description: Raw order records ingested from CSV files.
+        meta:
+          dagster:
+            asset_key: ["bronze_orders"]
+      - name: customers
+        description: Raw customer records ingested from the inline customer source.
+        meta:
+          dagster:
+            asset_key: ["bronze_customers"]
+
+models:
+  - name: stg_orders
+    description: Standardized orders with explicit types and trimmed uppercase status.
+    columns:
+      - name: order_id
+        description: Unique identifier for the order.
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: Identifier of the customer who placed the order.
+        tests:
+          - not_null
+      - name: order_date
+        description: Calendar date when the order was placed.
+        tests:
+          - not_null
+      - name: amount
+        description: Gross order amount in USD.
+        tests:
+          - not_null
+      - name: status
+        description: Normalized uppercase order status.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["COMPLETED", "PENDING", "CANCELLED"]
+
+  - name: stg_customers
+    description: Deduplicated customer dimension keeping the latest record per customer_id.
+    columns:
+      - name: customer_id
+        description: Unique customer identifier.
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: Customer display name.
+        tests:
+          - not_null
+      - name: signup_date
+        description: Date the customer signed up.
+        tests:
+          - not_null
+      - name: country
+        description: Two-letter ISO country code in uppercase.
+        tests:
+          - not_null
+      - name: updated_at
+        description: Effective date of the source record used for deduplication.
+        tests:
+          - not_null

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Daily orders fact mart containing order volume, recognized revenue, and AOV.
+    columns:
+      - name: order_date
+        description: Reporting date for the aggregated metrics.
+        tests:
+          - not_null
+          - unique
+      - name: order_count
+        description: Total number of orders placed on order_date across all statuses.
+        tests:
+          - not_null
+      - name: revenue
+        description: Sum of recognized_revenue (COMPLETED orders only) on order_date.
+        tests:
+          - not_null
+      - name: avg_order_value
+        description: Average gross order amount across all orders on order_date.
+        tests:
+          - not_null

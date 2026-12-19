@@ -1,0 +1,36 @@
+portable_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ":memory:"
+      extensions:
+        - ducklake
+      attach:
+        - path: "{{ env_var('DUCKLAKE_METADATA', '') or env_var('DUCKLAKE_ATTACH', 'ducklake:metadata.ducklake') }}"
+          alias: lake
+          options:
+            data_path: "{{ env_var('DUCKLAKE_DATA_PATH', 'data/lake/') }}"
+      threads: 4
+
+    prod:
+      type: duckdb
+      path: ":memory:"
+      extensions:
+        - ducklake
+        - postgres
+        - httpfs
+      attach:
+        - path: "{{ env_var('DUCKLAKE_METADATA', '') or env_var('DUCKLAKE_ATTACH', 'ducklake:postgres:dbname=ducklake host=localhost port=5432 user=ducklake password=ducklake') }}"
+          alias: lake
+          options:
+            data_path: "{{ env_var('DUCKLAKE_DATA_PATH', 's3://lakehouse/data/') }}"
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('AWS_ACCESS_KEY_ID', '') }}"
+          secret: "{{ env_var('AWS_SECRET_ACCESS_KEY', '') }}"
+          region: "{{ env_var('AWS_REGION', 'us-east-1') }}"
+          endpoint: "{{ env_var('AWS_ENDPOINT_URL', '') }}"
+          url_style: "{{ env_var('S3_URL_STYLE', 'path') }}"
+          use_ssl: "{{ env_var('S3_USE_SSL', 'false') }}"
+      threads: 4
