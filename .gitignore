@@ -32,6 +32,7 @@ data/lake/
 dbt_project/target/
 dbt_project/dbt_packages/
 dbt_project/logs/
+dbt_project/.user.yml
 
 # Dagster local state
 .dagster/
@@ -42,3 +43,5 @@ dagster_home/
 .vscode/
 .idea/
 .DS_Store
+
+

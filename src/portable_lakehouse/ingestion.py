@@ -1,7 +1,5 @@
 """Bronze-layer Dagster ingestion assets writing into DuckLake."""
 
-from __future__ import annotations
-
 import logging
 from pathlib import Path
 from typing import Any

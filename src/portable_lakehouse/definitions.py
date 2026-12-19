@@ -1,7 +1,5 @@
 """Dagster Definitions wiring Bronze ingestion assets and dbt medallion models."""
 
-from __future__ import annotations
-
 from collections.abc import Iterator
 from typing import Any
 

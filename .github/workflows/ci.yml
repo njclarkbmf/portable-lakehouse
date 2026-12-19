@@ -34,6 +34,9 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt
           pip install --no-deps -e .
 
+      - name: Install dbt packages
+        run: dbt deps --project-dir dbt_project --profiles-dir dbt_project
+
       - name: Run lint and type checks
         run: |
           ruff check src tests scripts
@@ -86,6 +89,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt -r requirements-dev.txt
           pip install --no-deps -e .
+
+      - name: Install dbt packages
+        run: dbt deps --project-dir dbt_project --profiles-dir dbt_project
 
       - name: Start PostgreSQL and MinIO
         run: docker compose up -d --wait postgres minio && docker compose up --exit-code-from minio-init minio-init
