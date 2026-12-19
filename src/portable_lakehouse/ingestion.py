@@ -137,7 +137,7 @@ def load_customers(
 def bronze_orders(
     context: AssetExecutionContext,
     duckdb: DuckDBResource,
-) -> MaterializeResult:
+) -> MaterializeResult[Any]:
     """Load ``data/sample_orders.csv`` into ``lake.bronze.orders``."""
     config = load_config()
     with duckdb.get_connection() as con:
@@ -167,7 +167,7 @@ def bronze_orders(
 def bronze_customers(
     context: AssetExecutionContext,
     duckdb: DuckDBResource,
-) -> MaterializeResult:
+) -> MaterializeResult[Any]:
     """Load inline customer records into ``lake.bronze.customers``."""
     config = load_config()
     with duckdb.get_connection() as con:
